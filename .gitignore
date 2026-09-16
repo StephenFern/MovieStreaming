@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+**/build/
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Tomcat
+apache-tomcat-*/
+
+# Runtime / logs
+*.log
+
+
+# Temporary files
+*.tmp

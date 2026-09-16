@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+    implementation project(':common')
+    
+    implementation 'org.glassfish.jersey.containers:jersey-container-servlet:3.1.10'
+    implementation 'org.glassfish.jersey.inject:jersey-hk2:3.1.10'
+}
+
+war {
+    archiveFileName = 'MovieStreaming.war'
+}
