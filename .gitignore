@@ -15,6 +15,6 @@ apache-tomcat-*/
 # Runtime / logs
 *.log
 
-
+*.class
 # Temporary files
 *.tmp

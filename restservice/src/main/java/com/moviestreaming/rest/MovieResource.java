@@ -16,10 +16,12 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.QueryParam;
+//import jakarta.ws.rs.ApplicationPath;
+//import jakarta.ws.rs.core.Application;
 
 @Path("/movies")
 @Produces(MediaType.APPLICATION_JSON)
-public class MovieResource {
+public  class MovieResource {
 	private final IServerRemote server;
 
 	public MovieResource() {
@@ -67,6 +69,7 @@ public class MovieResource {
 
 		try {
 			return server.searchMovies(title);
+			
 
 		} catch (Exception e) {
 			throw new RuntimeException("Failed to search movies", e);
