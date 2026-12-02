@@ -1,5 +1,36 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'com.moviestreaming.server.ServerApp'
+}
+
 dependencies {
     implementation project(':common')
     implementation project(':core')
     implementation project(':data')
+
+    implementation 'org.flywaydb:flyway-core:10.20.1'
+    implementation 'org.flywaydb:flyway-database-hsqldb:10.20.1'
+    implementation 'org.hsqldb:hsqldb:2.7.3'
+}
+
+// Runs HSQLDB in server mode: one process opens resource/db/moviestreaming
+// directly and everything else (ServerApp, DBeaver, ...) connects to it over
+// the network instead of opening the files itself - the only way to get
+// safe concurrent access to the same database from more than one process.
+tasks.register('runDbServer', JavaExec) {
+    group = 'application'
+    description = 'Runs HSQLDB in server mode, serving resource/db/moviestreaming on port 9001.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.moviestreaming.server.db.HsqlServerApp'
+}
+
+// Stops it cleanly via SQL SHUTDOWN instead of killing the process.
+tasks.register('stopDbServer', JavaExec) {
+    group = 'application'
+    description = 'Stops HSQLDB server mode cleanly (SQL SHUTDOWN).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.moviestreaming.server.db.HsqlShutdownClient'
 }

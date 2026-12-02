@@ -25,8 +25,8 @@ public class MovieService {
         return movieRepository.searchByTitle(title);
     }
 
-    public void addMovie(MovieDTO movie) {
-        movieRepository.save(movie);
+    public MovieDTO addMovie(MovieDTO movie) {
+        return movieRepository.save(movie);
     }
 
     public boolean deleteMovie(int id) {

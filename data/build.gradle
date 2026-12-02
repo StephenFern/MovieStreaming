@@ -1,3 +1,6 @@
 dependencies {
     implementation project(':common')
+
+    implementation 'org.hsqldb:hsqldb:2.7.3'
+    implementation 'com.zaxxer:HikariCP:5.1.0'
 }

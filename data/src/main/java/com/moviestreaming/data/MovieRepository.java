@@ -10,7 +10,8 @@ public interface MovieRepository {
 
     List<MovieDTO> searchByTitle(String title);
 
-    void save(MovieDTO movie);
+    /** Always inserts - the id on {@code movie} is ignored; the returned DTO carries the server-assigned id. */
+    MovieDTO save(MovieDTO movie);
 
     boolean deleteById(int id);
 }

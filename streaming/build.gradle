@@ -1,0 +1,11 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'com.moviestreaming.streaming.StreamingApp'
+}
+
+dependencies {
+    implementation project(':common')
+}

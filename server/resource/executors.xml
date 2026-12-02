@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Bounded thread pools for the Server JVM's domain services.
+
+  Each RMI call to a domain service runs on its named executor instead of
+  RMI's own unbounded per-call thread, so one noisy domain cannot starve
+  the others. corePoolSize/maxPoolSize can be changed live by an admin
+  (IAdminRemote.updateExecutorConfig) without a restart - maxAllowed is
+  the hard ceiling that live change is clamped to, so an admin mistake
+  can't exhaust host resources.
+-->
+<executors>
+    <executor name="movie-executor"
+              corePoolSize="2" maxPoolSize="8" maxAllowed="32"
+              queueCapacity="200" keepAliveSeconds="60"/>
+
+    <executor name="auth-executor"
+              corePoolSize="2" maxPoolSize="8" maxAllowed="32"
+              queueCapacity="200" keepAliveSeconds="60"/>
+
+    <executor name="subscription-executor"
+              corePoolSize="2" maxPoolSize="8" maxAllowed="32"
+              queueCapacity="200" keepAliveSeconds="60"/>
+
+    <executor name="media-executor"
+              corePoolSize="2" maxPoolSize="8" maxAllowed="32"
+              queueCapacity="200" keepAliveSeconds="60"/>
+</executors>

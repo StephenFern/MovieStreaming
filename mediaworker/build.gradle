@@ -1,0 +1,21 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'com.moviestreaming.mediaworker.MediaWorkerApp'
+}
+
+dependencies {
+    implementation project(':common')
+}
+
+// Runs the stand-in media origin (MediaOriginServer) as its own process,
+// separate from `run` (MediaWorkerApp) - video bytes must never pass
+// through a JVM that also runs application code.
+tasks.register('runMediaOrigin', JavaExec) {
+    group = 'application'
+    description = 'Runs the stand-in media origin file server.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.moviestreaming.mediaworker.originserver.MediaOriginServer'
+}
