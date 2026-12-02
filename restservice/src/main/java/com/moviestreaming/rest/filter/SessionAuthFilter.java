@@ -1,7 +1,10 @@
 package com.moviestreaming.rest.filter;
 
 import com.moviestreaming.common.api.UserDTO;
+import com.moviestreaming.rest.cache.SessionCache;
 import com.moviestreaming.rest.client.RmiConnector;
+
+import java.util.Optional;
 
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
@@ -42,10 +45,16 @@ public class SessionAuthFilter implements Filter {
         String sessionId = readCookie(httpRequest, SESSION_COOKIE_NAME);
         UserDTO user = null;
         if (sessionId != null) {
-            try {
-                user = RmiConnector.auth().validateSession(sessionId);
-            } catch (Exception notAuthenticated) {
-                // missing/expired/revoked session, or the Server JVM is unreachable - treat as anonymous
+            Optional<UserDTO> cached = SessionCache.get(sessionId);
+            if (cached.isPresent()) {
+                user = cached.get();
+            } else {
+                try {
+                    user = RmiConnector.auth().validateSession(sessionId);
+                    SessionCache.put(sessionId, user);
+                } catch (Exception notAuthenticated) {
+                    // missing/expired/revoked session, or the Server JVM is unreachable - treat as anonymous
+                }
             }
         }
 

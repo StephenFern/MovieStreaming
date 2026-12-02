@@ -3,6 +3,7 @@ package com.moviestreaming.rest.resource;
 import com.moviestreaming.common.api.LoginResultDTO;
 import com.moviestreaming.common.api.UserDTO;
 import com.moviestreaming.common.exceptions.InvalidCredentialsException;
+import com.moviestreaming.rest.cache.SessionCache;
 import com.moviestreaming.rest.client.RmiConnector;
 import com.moviestreaming.rest.filter.SessionAuthFilter;
 
@@ -57,6 +58,7 @@ public class AuthResource {
         String sessionId = (String) request.getAttribute(SessionAuthFilter.ATTR_SESSION_ID);
         if (sessionId != null) {
             RmiConnector.auth().logout(sessionId);
+            SessionCache.invalidate(sessionId);
         }
 
         NewCookie expired = new NewCookie.Builder(SessionAuthFilter.SESSION_COOKIE_NAME)
